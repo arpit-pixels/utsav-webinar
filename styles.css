@@ -1,0 +1,55 @@
+/* Shared system: --g is the frame everything after the first screen sits in, 12px between tiles, one title size.
+   One typeface (Figtree). Every colour is taken from the first photo: wall ivory and sand, sofa teal and its light, cardigan butter. */
+:root { --paper: #f8f5ef; --ink: #1a2b2e; --teal: #17383d; --butter: #f3e2a4; --sand: #eadfd3; --mist: #c9dad8; --muted: #56666a; --line: rgba(26, 43, 46, .18);
+  --sans: "Figtree", system-ui, sans-serif; --r: 16px; --g: min(1240px, 100vw - 48px); --h2: clamp(2.25rem, 4vw, 3.5rem); --pad: clamp(72px, 11svh, 144px); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; } picture { display: contents; } source { display: none; } a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; }
+h1, h2, h3, p, dl, dd, ol, ul, figure, blockquote { margin: 0; } ol, ul { padding: 0; list-style: none; } p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid #4f8f93; outline-offset: 3px; }
+.wrap { width: var(--g); margin-inline: auto; } .nav .wrap, .hero .wrap { width: min(1240px, 100% - 48px); }
+h2 { font: 500 var(--h2)/1.04 var(--sans); letter-spacing: -.035em; text-wrap: balance; }
+h3 { font: 600 1.375rem/1.18 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.sec { padding: var(--pad) 0; } .sec-head { display: grid; grid-template-columns: 8fr 5fr; gap: 24px 48px; align-items: end; margin-bottom: clamp(28px, 4.6svh, 56px); } .sec-head p { font-size: 1.0625rem; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 28px; border-radius: 999px; background: var(--butter); color: var(--ink); font-weight: 600; font-size: 1.0625rem; white-space: nowrap; transition: background-color .2s, color .2s; } .btn:hover { background: #fff; }
+.btn:not([href]) { cursor: default; } .btn--sm { height: 42px; padding: 0 20px; font-size: .9375rem; } .btn--lg { height: 64px; padding: 0 34px; font-size: 1.1875rem; } .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .when { font-weight: 500; line-height: 1.45; }
+
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background-color .25s, color .25s; } .nav__in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; } .nav__logo { font-weight: 600; font-size: 1.375rem; letter-spacing: -.035em; } .nav .btn { justify-self: end; }
+.nav__links { display: flex; gap: 32px; font-size: 1rem; font-weight: 500; } .nav__links a { padding: 8px 0; box-shadow: 0 0 0 transparent; transition: box-shadow .2s; } .nav__links a:hover, .nav__links a.on { box-shadow: inset 0 -2px currentColor; }
+.nav.stuck { background: var(--paper); color: var(--ink); } .nav .btn { background: #fff; } .nav .btn:hover { background: var(--butter); } .nav.stuck .btn { background: var(--teal); color: #fff; } .nav.stuck .btn:hover { background: #2b555b; } .nav__menu { display: none; }
+
+/* First screen: the photo is sized like "cover", so the frames of the head turn (turn.js) can sit exactly on it */
+.hero { position: relative; height: 100svh; min-height: 640px; max-height: 1500px; overflow: hidden; background: #57443a; color: #fff; }
+.photo { position: absolute; inset: 0; container-type: size; } .photo__in { --w: max(100cqw, 150cqh); position: absolute; width: var(--w); aspect-ratio: 3 / 2; left: calc((100cqw - var(--w)) * .42); top: calc((100cqh - var(--w) / 1.5) * .34); } .photo img { width: 100%; height: 100%; }
+#person { position: absolute; left: 22.4359%; top: 18.5096%; width: 34.6154%; height: 40.3846%; opacity: 0; } #person.live { opacity: 1; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 34%, rgba(44, 28, 21, .62) 62%, rgba(44, 28, 21, .68)), linear-gradient(rgba(40, 26, 20, .45), transparent 18%, transparent 60%, rgba(16, 34, 38, .7)); }
+.hero__in { position: relative; z-index: 2; height: 100%; } .hero__copy { grid-template-columns: minmax(0, 1fr); position: absolute; left: calc(50% + 14px); right: 0; top: clamp(110px, 19svh, 260px); display: grid; gap: 24px; justify-items: start; }
+h1 { font: 500 clamp(2.5rem, min(3.35vw, 6.6svh), 4.25rem)/1.05 var(--sans); letter-spacing: -.035em; text-wrap: balance; } h1 span { color: var(--butter); } .hero__copy > p { max-width: 44ch; font-size: 1.1875rem; line-height: 1.5; }
+/* When it is and how to get in: one block, right under the promise */
+.seat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; width: 100%; margin-top: 8px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .4); font-size: 1.125rem; line-height: 1.4; } .seat b { display: block; margin-bottom: 2px; font-size: clamp(1.5rem, 1.6vw, 2rem); font-weight: 600; line-height: 1.2; letter-spacing: -.025em; white-space: nowrap; }
+.faces { position: absolute; left: 0; bottom: 44px; display: flex; align-items: center; gap: 26px; line-height: 1.4; font-weight: 500; } .faces span { display: flex; } .faces img { width: 48px; height: 48px; margin-right: -10px; border-radius: 50%; box-shadow: 0 0 0 2px #35595f; }
+
+/* What you'll learn: his pick from option 4, now sized to the screen */
+.tiles { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: minmax(clamp(226px, 28.5svh, 380px), auto); gap: 12px; }
+.tile { grid-column: span 4; padding: clamp(20px, 2.9svh, 32px); border-radius: var(--r); overflow: hidden; background: var(--c); } .tile:nth-child(1), .tile:nth-child(5) { grid-column: span 5; } .tile--pic { position: relative; grid-column: span 3 !important; padding: 0; } .tile--pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; } .tile:nth-child(1) { color: #fff; }
+.tile h3 { font-size: clamp(1.25rem, min(1.42vw, 2.8svh), 1.9rem); } .tile p { margin-top: 12px; max-width: 40ch; line-height: 1.45; font-size: 1.0625rem; }
+
+.about__in { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 5vw, 88px); align-items: center; } .about figure { height: min(100svh - 300px, 820px); min-height: 460px; border-radius: var(--r); overflow: hidden; } .about figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.about__copy { display: grid; gap: clamp(14px, 2.2svh, 24px); } .about__copy p { max-width: 56ch; } .about__copy .lead { font-size: 1.3125rem; line-height: 1.45; letter-spacing: -.01em; } .about__copy .about__say { font-size: clamp(1.5rem, min(1.85vw, 3.7svh), 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+.about__num { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; margin-top: clamp(4px, 1.2svh, 16px); padding-top: clamp(20px, 3.4svh, 36px); border-top: 1px solid var(--line); } .about__num b { font-size: clamp(3rem, 4.2vw, 5.25rem); font-weight: 500; line-height: 1; letter-spacing: -.05em; color: #2f6f75; } .about__num p { font-size: 1rem; line-height: 1.5; color: var(--muted); }
+.logos { background: #fff; padding: clamp(48px, 7svh, 88px) 0; } .logos__row { display: grid; grid-template-columns: 2.6fr 9.4fr; gap: 24px; align-items: center; } .logos__row + .logos__row { margin-top: clamp(36px, 5svh, 64px); }
+
+.foot { position: relative; background: var(--teal); color: #fff; overflow: hidden; } .foot__top { display: grid; grid-template-columns: 5fr 2.4fr 2fr 3fr; gap: 24px; padding: clamp(56px, 8svh, 96px) 0 clamp(40px, 6svh, 72px); } .foot__brand a { font-weight: 600; font-size: 1.75rem; letter-spacing: -.035em; } .foot__brand p { margin-top: 10px; max-width: 26ch; color: #b4b5ba; }
+.foot h3 { margin-bottom: 12px; font: 600 1rem/1.5 var(--sans); letter-spacing: 0; } .foot nav { display: flex; flex-direction: column; align-items: flex-start; } .foot nav a { padding: 4px 0; color: #b4b5ba; transition: color .2s; } .foot nav a:hover { color: #fff; } .foot__book p { margin: -8px 0 18px; color: #b4b5ba; }
+.foot__word { display: block; width: 100%; height: auto; font: 500 222px var(--sans); letter-spacing: -.05em; fill: var(--paper); } .foot__base { display: flex; justify-content: space-between; gap: 8px 32px; padding: 22px 0 28px; border-top: 1px solid rgba(255, 255, 255, .16); color: #b4b5ba; font-size: .9375rem; } .foot__by a { margin-left: 16px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+/* One message at a time, over an 80% black page */
+.view { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; } .view::backdrop { background: rgba(0, 0, 0, .8); } .view[open] { display: grid; place-items: center; } html:has(.view[open]) { overflow: hidden; }
+.view__pic { max-height: calc(100svh - 96px); width: min(620px, 100vw - 220px); overflow-y: auto; border-radius: 12px; background: #fff; } .view__pic img { width: 100%; }
+.view__b { position: fixed; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; transition: background-color .2s; } .view__b:hover { background: var(--butter); } .view__x { top: 24px; right: 24px; } .view__p { left: calc(50% - min(310px, 50vw - 110px) - 76px); top: calc(50% - 26px); } .view__n { right: calc(50% - min(310px, 50vw - 110px) - 76px); top: calc(50% - 26px); }
+.dots { display: none; }
+/* Computers: one frame, narrower than the menu, wider only on very wide screens */
+@media (min-width: 901px) and (min-height: 501px) { :root { --g: max(min(1080px, 100vw - clamp(80px, 11vw, 280px)), 48.6vw); --h2: clamp(2.25rem, min(3.1vw, 6.2svh), 4rem); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.view.wide .view__pic { width: min(1000px, 100vw - 220px); } .view.wide .view__p { left: 24px; } .view.wide .view__n { right: 24px; }
