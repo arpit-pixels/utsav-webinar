@@ -6,7 +6,7 @@ One page, one job: help architects and interior designers decide to book a seat.
 
 **[utsav-webinar.pages.dev](https://utsav-webinar.pages.dev)**
 
-<a href="https://utsav-webinar.pages.dev"><img src=".github/readme/hero.webp" width="100%" alt="The first screen: Utsav on a teal sofa, beside the headline and the booking button"></a>
+<a href="https://utsav-webinar.pages.dev"><img src=".github/readme/hero.webp" width="100%" alt="The first screen: Utsav on a teal sofa, with the headline in three big lines below her and the date on two calendar leaves"></a>
 
 </div>
 
