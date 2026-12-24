@@ -6,7 +6,7 @@ One page, one job: help architects and interior designers decide to book a seat.
 
 **[utsav-webinar.pages.dev](https://utsav-webinar.pages.dev)**
 
-<a href="https://utsav-webinar.pages.dev"><img src=".github/readme/hero.webp" width="100%" alt="The first screen: Utsav on a teal sofa turns her head to follow the cursor, beside the headline and the booking button"></a>
+<a href="https://utsav-webinar.pages.dev"><img src=".github/readme/hero.webp" width="100%" alt="The first screen: Utsav on a teal sofa, beside the headline and the booking button"></a>
 
 </div>
 
@@ -50,8 +50,7 @@ Thirty-two messages and reviews from participants slide past in three columns wh
 
 ## How it stays smooth
 
-- **Head turn:** 133 frames, placed by how far the face really travels, with the two nearest mixed on every refresh. Only the moving part of the photo is swapped.
-- **Loading:** the page itself comes first. The head turn loads after it, in the size the screen needs.
+- **Loading:** the first screen is one still photo, in the size the screen needs. Pictures further down load as you reach them.
 - **No live blur, filters, masks or blend modes**, because they are slow on some laptops.
 - **Less motion:** the page respects `prefers-reduced-motion`.
 
@@ -72,7 +71,6 @@ Then open `http://localhost:8000`.
 | `scenes.css` | The squares, the results and the closing section |
 | `phone.css` | Phones, tablets and phones held sideways |
 | `main.js` | Header, squares, messages and the pop-up |
-| `turn.js` | The head that follows the cursor |
 
 Hosted on Cloudflare Pages.
 
