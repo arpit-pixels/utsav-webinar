@@ -16,11 +16,13 @@ This is a preview. The new date, the payment link and the video testimonials are
 
 It is hand-written HTML, CSS and JavaScript. No framework and no animation library.
 
-## Ninety squares
+## 216 blocks, six pictures
 
-<img src=".github/readme/squares.webp" width="100%" alt="Ninety squares fall into a calendar, a magnet, a pipeline, a rupee sign, a key and a machine">
+<img src=".github/readme/squares.webp" width="100%" alt="Loose blocks gather into a calendar, a magnet, three buildings, a rupee sign, a key and a machine of turning rings">
 
-The page asks visitors to imagine a full calendar, clients coming to them, higher prices and no agency. The same ninety squares act out each one: a calendar, a magnet, a pipeline, a rupee sign, a key and finally a machine that keeps turning. Each picture is only a list of ninety positions, and scrolling moves every square from one list to the next.
+The page asks visitors to imagine a full calendar, clients coming to them, higher prices and no agency. The same 216 blocks act out each line in 3D: a calendar that fills up, a magnet, three buildings, a rupee sign, a key and finally a machine that keeps turning.
+
+Scrolling only chooses the picture. Each one then builds itself to the end, so stopping anywhere never leaves a half-made shape. It is drawn on a plain 2D canvas with its own small camera and light, no WebGL, and it lowers its own detail on slow computers.
 
 ## Real messages, not quotes
 
@@ -37,7 +39,7 @@ Thirty-two messages and reviews from participants slide past in three columns wh
 
 ## On a phone
 
-<img src=".github/readme/phones.webp" width="100%" alt="Four phone screens: the first screen, the squares, the results and the booking section">
+<img src=".github/readme/phones.webp" width="100%" alt="Four phone screens: the first screen, the blocks, the results and the booking section">
 
 ## Design decisions
 
@@ -68,12 +70,13 @@ Then open `http://localhost:8000`.
 |---|---|
 | `index.html` | All the words and sections |
 | `styles.css` | Type, colour, grid and the calm sections |
-| `scenes.css` | The squares, the results and the closing section |
+| `scenes.css` | The blocks section, the results and the closing section |
 | `phone.css` | Phones, tablets and phones held sideways |
-| `main.js` | Header, squares, messages and the pop-up |
+| `blocks.js` | The 3D blocks: pictures, camera, light and timing |
+| `main.js` | Header, messages and the pop-up |
 
 Hosted on Cloudflare Pages.
 
 ## Credits
 
-Designed by [Arpit Yadav](https://arpit-ai.pages.dev) and made in Claude. Photos, messages, words and the Utsav Kamboj name belong to [Utsav Kamboj](https://www.instagram.com/utsav_kamboj/) and the people who wrote them, and logos to their owners. Please do not reuse them.
+Designed and built by [Arpit Yadav](https://arpit-ai.pages.dev). Photos, messages, words and the Utsav Kamboj name belong to [Utsav Kamboj](https://www.instagram.com/utsav_kamboj/) and the people who wrote them, and logos to their owners. Please do not reuse them.
